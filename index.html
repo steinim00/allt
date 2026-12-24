@@ -72,7 +72,7 @@
     color: var(--muted); text-decoration-thickness: 1px; text-underline-offset: .25em; border-radius: 4px;
   }
   .code:hover { color: var(--text); }
-  .wide, .more { display: none; }
+  .wide, .more, .hint { display: none; }
 
   /* Staðreyndavakt Alþingis: a masthead */
   .paper { background: radial-gradient(75% 190% at 50% 45%, #eadfba, #dccb98); color: #1e1910; }
@@ -100,9 +100,12 @@
   .price h2 span { display: block; }
   .price svg { position: absolute; inset: 0; width: 100%; height: 100%; }
   .price path { fill: none; stroke: #14130a; stroke-width: 1.1; opacity: .34; stroke-linejoin: round; }
-  .price path.top { stroke: #d3200f; stroke-width: 5; opacity: 1; stroke-linecap: round; }
-  .price circle { fill: #d3200f; }
-  .price .label { position: absolute; right: 2.6cqw; top: 1.7cqw; font: 750 2cqw/1 Schibsted, sans-serif; color: #b81a0b; }
+  .price { --mark: #14130a; --mark-text: #14130a; }
+  .price.up { --mark: #d3200f; --mark-text: #b81a0b; }
+  .price.down { --mark: #0b7a33; --mark-text: #0a6129; }
+  .price path.picked { stroke: var(--mark); stroke-width: 5; opacity: 1; stroke-linecap: round; }
+  .price circle { fill: var(--mark); }
+  .price .label { position: absolute; right: 2.6cqw; top: 1.7cqw; font: 750 2cqw/1 Schibsted, sans-serif; color: var(--mark-text); }
 
   /* Næsti: the photograph */
   .photo { background: #070707; color: #fff; }
@@ -153,6 +156,7 @@
     .caption { font-size: 1.0625rem; }
   }
   @media (hover: hover) {
+    .hint { display: inline; }
     .sign:hover .stamp { transform: rotate(-7deg); opacity: .88; }
     .photo:hover img { scale: 1.06; }
     .sign:hover .rays { rotate: 15deg; }
@@ -194,7 +198,7 @@
         <p class="label wide" id="top"></p>
       </a>
       <div class="caption">
-        <p>Hvað hækkar og lækkar í matvöruversluninni<span class="more">. Hver lína er einn vöruflokkur.</span></p>
+        <p>Hvað hækkar og lækkar í matvöruversluninni<span class="more">. Hver lína er einn vöruflokkur.<span class="hint"> Færðu músina yfir til að skoða þá.</span></span></p>
         <a class="code" href="https://github.com/steinim00/Kronan-verdsaga" aria-label="Kóði: Verðþróun í Krónunni">kóði</a>
       </div>
     </li>
@@ -267,7 +271,7 @@
   const comma = (n, digits) => n.toFixed(digits).replace(".", ",");
 
   function drawPrices(trends) {
-    const series = Object.entries(trends).filter(([, p]) => p.length > 1);
+    const series = Object.entries(trends).filter(([name, p]) => p.length > 1 && name !== "Óskilgreint");
     const days = series.flatMap(([, p]) => p.map(([d]) => Date.parse(d)));
     const values = series.flatMap(([, p]) => p.map(([, v]) => v));
     const [d0, d1] = [Math.min(...days), Math.max(...days)];
@@ -276,12 +280,35 @@
     const y = (v) => 180 - ((v - v0) / (v1 - v0)) * 128;
     const last = (p) => p[p.length - 1];
     series.sort((a, b) => last(a[1])[1] - last(b[1])[1]);
-    const [name, top] = last(series);
-    document.getElementById("lines").innerHTML = series.map(([, p]) =>
-      `<path pathLength="1" class="${p === top ? "top" : ""}" d="M${p.map(([d, v]) => `${x(d).toFixed(1)} ${y(v).toFixed(1)}`).join("L")}"/>`
-    ).join("") + `<circle cx="${x(last(top)[0])}" cy="${y(last(top)[1])}" r="6.5"/>`;
-    const change = last(top)[1] - top[0][1];
-    document.getElementById("top").textContent = `${name} ${change < 0 ? "−" : "+"}${comma(Math.abs(change), 1)}% síðan ${new Date(top[0][0]).getDate()}. ${["janúar", "febrúar", "mars", "apríl", "maí", "júní", "júlí", "ágúst", "september", "október", "nóvember", "desember"][new Date(top[0][0]).getMonth()]}`;
+    const line = (p) => `M${p.map(([d, v]) => `${x(d).toFixed(1)} ${y(v).toFixed(1)}`).join("L")}`;
+
+    const svg = document.getElementById("lines");
+    svg.innerHTML = series.map(([, p]) => `<path pathLength="1" d="${line(p)}"/>`).join("")
+      + '<path pathLength="1" class="picked"/><circle r="6.5"/>';
+    const sign = svg.closest(".sign");
+    const months = ["janúar", "febrúar", "mars", "apríl", "maí", "júní", "júlí", "ágúst", "september", "október", "nóvember", "desember"];
+
+    function pick([name, p]) {
+      const change = Math.round((last(p)[1] / p[0][1] - 1) * 1000) / 10;
+      const [, month, day] = p[0][0].split("-").map(Number);
+      const amount = change ? `${change < 0 ? "−" : "+"}${comma(Math.abs(change), 1)}%` : "óbreytt";
+      svg.querySelector(".picked").setAttribute("d", line(p));
+      svg.querySelector("circle").setAttribute("cx", x(last(p)[0]));
+      svg.querySelector("circle").setAttribute("cy", y(last(p)[1]));
+      sign.classList.toggle("up", change > 0);
+      sign.classList.toggle("down", change < 0);
+      document.getElementById("top").textContent = `${name} ${amount} síðan ${day}. ${months[month - 1]}`;
+    }
+
+    // Height picks by rank, not by nearest line: most lines sit too close to aim at.
+    sign.addEventListener("pointermove", (e) => {
+      if (e.pointerType !== "mouse") return;
+      const box = sign.getBoundingClientRect();
+      const fromBottom = 1 - (e.clientY - box.top) / box.height;
+      pick(series[Math.max(0, Math.min(series.length - 1, Math.floor(fromBottom * series.length)))]);
+    });
+    sign.addEventListener("pointerleave", () => pick(last(series)));
+    pick(last(series));
   }
 
   function showRates({ rates }) {
