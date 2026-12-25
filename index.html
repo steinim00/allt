@@ -3,22 +3,22 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Verkefnin mín</title>
+<title>Þorsteinn Magnússon: verkefni</title>
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<meta name="description" content="Gettu betur, ljósmyndir Næsta, Staðreyndavakt Alþingis og fleiri verkefni á einum stað.">
+<meta name="description" content="Viðskiptafræðingur og lærður ljósmyndari. Sex verkefni: vefir, gögn og ljósmyndir.">
 <meta name="theme-color" content="#e8eaed" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#131518" media="(prefers-color-scheme: dark)">
 <link rel="canonical" href="https://steinim00.github.io/allt/">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="is_IS">
 <meta property="og:url" content="https://steinim00.github.io/allt/">
-<meta property="og:title" content="Verkefnin mín">
-<meta property="og:description" content="Gettu betur, ljósmyndir Næsta, Staðreyndavakt Alþingis og fleiri verkefni á einum stað.">
+<meta property="og:title" content="Þorsteinn Magnússon: verkefni">
+<meta property="og:description" content="Viðskiptafræðingur og lærður ljósmyndari. Sex verkefni: vefir, gögn og ljósmyndir.">
 <meta property="og:image" content="https://steinim00.github.io/allt/img/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Skilti verkefnanna Gettu betur, Næsti og Staðreyndavakt Alþingis">
+<meta property="og:image:alt" content="Þorsteinn Magnússon, viðskiptafræðingur og lærður ljósmyndari, ásamt skiltum verkefnanna">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="fonts/LilitaOne.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/SchibstedGrotesk.woff2" as="font" type="font/woff2" crossorigin>
@@ -146,9 +146,14 @@
   .board .moved { transition: translate .45s var(--ease); }
   .board .bad { position: absolute; left: 77.6cqw; top: .5cqw; width: 4.2cqw; height: 4.2cqw; border-radius: 50%; display: grid; place-items: center; background: #c81e0a; color: #fff; font: 850 2.7cqw/1 Schibsted, sans-serif; letter-spacing: -.04em; }
 
-  footer { padding: 28px 2px 20px; }
+  header { padding: clamp(20px, 3.4vw, 56px) 2px clamp(22px, 3vw, 48px); }
+  h1 { font: 800 clamp(2.1rem, 6.1vw, 6.4rem)/.98 Schibsted, sans-serif; letter-spacing: -.045em; margin-left: -.04em; }
+  header div { margin-top: clamp(12px, 1.5vw, 24px); font-size: clamp(1.0625rem, 1.5vw, 1.5rem); }
+  header p { max-width: 34em; text-wrap: pretty; }
+  footer { padding: 28px 2px 20px; display: flex; flex-wrap: wrap; gap: 0 28px; }
+  header a { display: inline-block; padding: 8px 0; text-decoration-thickness: 1px; text-underline-offset: .25em; }
+  :is(header, footer) a:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
   footer a { display: inline-block; padding: 10px 0; text-decoration-thickness: 1px; text-underline-offset: .25em; }
-  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
   @media (min-width: 700px) {
     .wide { display: block; }
@@ -178,7 +183,13 @@
 </head>
 <body>
 <main>
-  <h1 class="sr-only">Verkefnin mín</h1>
+  <header>
+    <h1>Þorsteinn Magnússon</h1>
+    <div>
+      <p>Viðskiptafræðingur og lærður ljósmyndari. Hér eru sex verkefni sem ég hef gert frá hugmynd að vef.</p>
+      <a href="mailto:steinim00@gmail.com">steinim00@gmail.com</a>
+    </div>
+  </header>
   <ul>
     <li>
       <a class="sign quiz" style="--i:0" href="https://steinim00.github.io/gettu-betur/" aria-label="Gettu betur">
@@ -187,7 +198,7 @@
         <h2>Gettu betur</h2>
       </a>
       <div class="caption">
-        <p>Spurningakeppni. Krefst innskráningar.</p>
+        <p>Æfingavefur fyrir Gettu betur, með innskráningu. Ég hef þjálfað lið Menntaskólans við Sund frá 2024.</p>
         <a class="code" href="https://github.com/steinim00/gettu-betur" aria-label="Kóði: Gettu betur">kóði</a>
       </div>
     </li>
@@ -197,7 +208,7 @@
         <h2 aria-label="Næsti">NÆSTI</h2>
       </a>
       <div class="caption">
-        <p>Svart/hvítar listrænar ljósmyndir fyrir heimilið</p>
+        <p>Ljósmyndavörumerkið mitt: svart/hvítar myndir fyrir heimilið</p>
         <a class="code" href="https://github.com/steinim00/N-STI" aria-label="Kóði: Næsti">kóði</a>
       </div>
     </li>
@@ -208,7 +219,7 @@
         <span class="stamp" aria-hidden="true">Staðfest</span>
       </a>
       <div class="caption">
-        <p>Fullyrðingar úr ræðum þingmanna bornar saman við opinber gögn</p>
+        <p>Ber fullyrðingar úr ræðum þingmanna saman við opinber gögn, sjálfkrafa á hverjum degi</p>
         <a class="code" href="https://github.com/steinim00/althingi-stadreyndavakt" aria-label="Kóði: Staðreyndavakt Alþingis">kóði</a>
       </div>
     </li>
@@ -219,7 +230,7 @@
         <p class="label wide" id="top"></p>
       </a>
       <div class="caption">
-        <p>Hvað hækkar og lækkar í matvöruversluninni<span class="more">. Hver lína er einn vöruflokkur.<span class="hint"> Færðu músina yfir til að skoða þá.</span></span></p>
+        <p>Fylgist daglega með verði á yfir 8.000 vörum<span class="more">. Hver lína er einn vöruflokkur.<span class="hint"> Færðu músina yfir til að skoða þá.</span></span></p>
         <a class="code" href="https://github.com/steinim00/Kronan-verdsaga" aria-label="Kóði: Verðþróun í Krónunni">kóði</a>
       </div>
     </li>
@@ -254,12 +265,12 @@
         <span class="bad" aria-hidden="true">??</span>
       </a>
       <div class="caption">
-        <p>Greinir bullet- og blitz-skákir þínar á Lichess</p>
+        <p>Finnur mynstur og afleiki í skákunum þínum á Lichess</p>
         <a class="code" href="https://github.com/steinim00/Skak" aria-label="Kóði: Skak">kóði</a>
       </div>
     </li>
   </ul>
-  <footer><a href="https://github.com/steinim00?tab=repositories">Sjá öll repo á GitHub</a></footer>
+  <footer><a href="mailto:steinim00@gmail.com">Senda mér póst</a><a href="https://github.com/steinim00?tab=repositories">Sjá öll repo á GitHub</a></footer>
 </main>
 
 <script>
