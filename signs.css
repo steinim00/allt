@@ -1,0 +1,171 @@
+/* Six 5:1 signs, each drawn in its own project's world. Everything inside a
+   sign is sized in cqw, so the composition is identical at every width. */
+@font-face { font-family: Schibsted; src: url(fonts/SchibstedGrotesk.woff2) format("woff2"); font-weight: 400 900; font-display: swap; }
+@font-face { font-family: Chomsky; src: url(fonts/Chomsky.woff2) format("woff2"); font-display: swap; }
+@font-face { font-family: Naesti; src: url(fonts/Naestafont.woff2) format("woff2"); font-display: swap; }
+@font-face { font-family: Lilita; src: url(fonts/LilitaOne.woff2) format("woff2"); font-display: swap; }
+
+:root {
+  color-scheme: light dark;
+  --ground: #e8eaed;
+  --text: #14171b;
+  --muted: #545b64;
+  --focus: #14171b;
+  --edge: transparent;
+  --gutter: clamp(10px, 1.6vw, 28px);
+  --ease: cubic-bezier(.2, .8, .2, 1);
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ground: #131518;
+    --text: #eef0f2;
+    --muted: #a2a9b2;
+    --focus: #fff;
+    --edge: rgba(255, 255, 255, .13);
+  }
+}
+* { box-sizing: border-box; margin: 0; }
+html { -webkit-text-size-adjust: 100%; }
+body { background: var(--ground); color: var(--text); font: 400 1rem/1.4 Schibsted, system-ui, sans-serif; }
+main { max-width: 1680px; margin: 0 auto; padding: var(--gutter); }
+ul { list-style: none; padding: 0; display: grid; gap: clamp(10px, 1.2vw, 20px); }
+a { color: inherit; }
+
+.sign {
+  display: block; position: relative; overflow: hidden; text-decoration: none; container-type: inline-size;
+  aspect-ratio: 5 / 1; border-radius: clamp(4px, .5vw, 8px);
+  box-shadow: 0 0 0 1px var(--edge);
+}
+.sign h2, .sign p { font-weight: inherit; line-height: 1; white-space: nowrap; }
+.sign:focus-visible, .code:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+
+.caption { display: flex; align-items: center; justify-content: space-between; gap: 20px; min-height: 48px; padding: 2px 2px 0; }
+.caption p { text-wrap: pretty; }
+.code {
+  flex: none;
+  display: grid; place-items: center; min-height: 44px; padding: 0 10px; margin-right: -10px;
+  color: var(--muted); text-decoration-thickness: 1px; text-underline-offset: .25em; border-radius: 4px;
+}
+.code:hover { color: var(--text); }
+.wide, .more, .hint { display: none; }
+
+/* Staðreyndavakt Alþingis: a masthead */
+.paper { background: radial-gradient(75% 190% at 50% 45%, #eadfba, #dccb98); color: #1e1910; }
+.paper::before {
+  content: ""; position: absolute; inset: 0; opacity: .55; mix-blend-mode: multiply;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.5 .7' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .55 0 0 0 0 .43 0 0 0 0 .2 0 0 0 .9 -.32'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+.paper .rules {
+  position: absolute; inset: 2.1cqw 2.4cqw;
+  border: solid #1e1910; border-width: .32cqw 0;
+}
+.paper .rules::before { content: ""; position: absolute; inset: .32cqw 0; border: solid #1e1910; border-width: max(1px, .08cqw) 0; }
+.paper h2 { position: absolute; inset: 0; display: grid; place-items: center; font: 400 9.1cqw/1 Chomsky, serif; }
+.stamp {
+  position: absolute; right: 6cqw; bottom: 3.1cqw; padding: .5cqw 1.1cqw .6cqw;
+  border: .3cqw solid #a32517; border-radius: .5cqw; color: #a32517;
+  font: 800 2.1cqw/1 Schibsted, sans-serif;
+  transform: rotate(-7deg) scale(1.7); opacity: 0; mix-blend-mode: multiply;
+  transition: transform .22s cubic-bezier(.5, 0, .9, .4), opacity .12s;
+}
+
+/* Verðþróun í Krónunni: every product category as one line */
+.price { background: #ffe800; color: #14130a; }
+.price h2 { position: absolute; left: 3cqw; top: 50%; translate: 0 -50%; font: 850 5.5cqw/.98 Schibsted, sans-serif; letter-spacing: -.035em; }
+.price h2 span { display: block; }
+.price svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.price path { fill: none; stroke: #14130a; stroke-width: 1.1; opacity: .34; stroke-linejoin: round; }
+.price { --mark: #14130a; --mark-text: #14130a; }
+.price.up { --mark: #d3200f; --mark-text: #b81a0b; }
+.price.down { --mark: #0b7a33; --mark-text: #0a6129; }
+.price path.picked { stroke: var(--mark); stroke-width: 5; opacity: 1; stroke-linecap: round; }
+.price circle { fill: var(--mark); }
+.price .label { position: absolute; right: 2.6cqw; top: 1.7cqw; font: 750 2cqw/1 Schibsted, sans-serif; color: var(--mark-text); }
+
+/* Næsti: the photograph */
+.photo { background: #070707; color: #fff; }
+.photo img { position: absolute; right: 0; top: 0; width: 75%; height: 100%; object-fit: cover; mask: linear-gradient(90deg, transparent 1%, rgb(0 0 0 / .25) 12%, #000 32%); -webkit-mask: linear-gradient(90deg, transparent 1%, rgb(0 0 0 / .25) 12%, #000 32%); transition: scale 1.6s var(--ease); transform-origin: 60% 50%; }
+.photo h2 { position: absolute; left: 4cqw; top: 50%; translate: 0 -42%; font: 400 9.4cqw/1 Naesti, sans-serif; }
+
+/* Gettu betur: the quiz-show stage */
+.quiz { background: #128a42; color: #fff; }
+.quiz .rays {
+  position: absolute; left: 17cqw; top: 50%; width: 180cqw; height: 180cqw; margin: -90cqw;
+  background: repeating-conic-gradient(#0d7436 0 7.5deg, transparent 0 15deg); transition: rotate 1.4s var(--ease);
+}
+.quiz svg { position: absolute; left: 8.2cqw; top: 1.5cqw; width: 17.6cqw; height: 17cqw; fill: #ffc917; stroke: #ffc917; stroke-width: .15; transition: rotate .5s var(--ease), scale .5s var(--ease); transform-origin: 50% 90%; }
+.quiz h2 { position: absolute; left: 31cqw; top: 50%; translate: 0 -52%; font: 400 13.2cqw/1 Lilita, sans-serif; text-shadow: 0 .55cqw 0 #0a5a29; }
+
+/* Gjaldmiðlun: today's rate, said out loud */
+.rate { background: #1f45d8; color: #fff; }
+.rate h2 { position: absolute; left: 3cqw; top: 2.5cqw; font: 700 3cqw/1 Schibsted, sans-serif; letter-spacing: -.01em; }
+.rate .now { position: absolute; left: 2.7cqw; bottom: 2.1cqw; font: 800 10.8cqw/.82 Schibsted, sans-serif; letter-spacing: -.045em; }
+.rate .now small { font-size: .36em; font-weight: 600; letter-spacing: -.01em; margin-left: .25em; }
+.rate dl { display: grid; position: absolute; right: 3cqw; top: 2.6cqw; bottom: 2.4cqw; grid-template-columns: repeat(2, auto); column-gap: 5cqw; align-content: space-between; font: 500 2.25cqw/1 Schibsted, sans-serif; }
+.rate dl div { display: flex; justify-content: space-between; gap: 2.6cqw; }
+.rate dt { color: #c3cfff; }
+@container (max-width: 599px) {
+  .rate h2 { font-size: 4.4cqw; }
+  .rate dl { grid-template-columns: auto; font-size: 4cqw; }
+  .rate dl div:nth-child(even) { display: none; }
+}
+
+/* Skak: a 10 by 2 board is exactly 5:1 */
+.board { background: conic-gradient(#8d99a8 25%, #dce1e7 0 50%, #8d99a8 0 75%, #dce1e7 0) 0 0 / 20% 100%; color: #101317; }
+.board h2 span { position: absolute; top: 0; width: 10cqw; height: 10cqw; display: grid; place-items: center; font: 900 8.6cqw/1 Schibsted, sans-serif; }
+.board svg { position: absolute; width: 10cqw; height: 10cqw; padding: .7cqw; overflow: visible; }
+.board .from, .board .to { position: absolute; left: 70cqw; width: 10cqw; height: 10cqw; background: #ff5b45; }
+.board .from { top: 10cqw; opacity: .55; }
+.board .to { top: 0; opacity: .85; }
+.board :is(.from, .to, .bad) { transition: opacity .3s; }
+.board .moved { transition: translate .45s var(--ease); }
+.board .bad { position: absolute; left: 77.6cqw; top: .5cqw; width: 4.2cqw; height: 4.2cqw; border-radius: 50%; display: grid; place-items: center; background: #c81e0a; color: #fff; font: 850 2.7cqw/1 Schibsted, sans-serif; letter-spacing: -.04em; }
+
+nav { display: flex; gap: 4px; padding-bottom: var(--gutter); }
+nav a { padding: 10px 16px; border-radius: 6px; font-weight: 600; text-decoration: none; }
+nav a:hover { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .25em; }
+nav a[aria-current] { background: var(--text); color: var(--ground); text-decoration: none; }
+
+/* The start page: every sign in view at once, names only */
+.start ul { gap: 4px var(--gutter); }
+.start .caption { justify-content: flex-end; min-height: 32px; font-size: .9375rem; }
+@media (min-width: 900px) {
+  /* Wide but short windows shrink the signs so three rows still fit */
+  .start main { max-width: min(1680px, calc((100vh - 260px) * 10 / 3)); min-width: 900px; }
+  .start ul { grid-template-columns: 1fr 1fr; }
+}
+
+header { padding: clamp(20px, 3.4vw, 56px) 2px clamp(22px, 3vw, 48px); }
+h1 { font: 800 clamp(2.1rem, 6.1vw, 6.4rem)/.98 Schibsted, sans-serif; letter-spacing: -.045em; margin-left: -.04em; }
+header div { margin-top: clamp(12px, 1.5vw, 24px); font-size: clamp(1.0625rem, 1.5vw, 1.5rem); }
+header p { max-width: 34em; text-wrap: pretty; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+footer { padding: 28px 2px 20px; display: flex; flex-wrap: wrap; gap: 0 28px; }
+header a { display: inline-block; padding: 8px 0; text-decoration-thickness: 1px; text-underline-offset: .25em; }
+:is(nav, header, footer) a:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+footer a { display: inline-block; padding: 10px 0; text-decoration-thickness: 1px; text-underline-offset: .25em; }
+
+@container (min-width: 600px) { .wide { display: block; } }
+@media (min-width: 700px) {
+  .more { display: inline; }
+  .caption { font-size: 1.0625rem; }
+}
+@media (hover: hover) {
+  .hint { display: inline; }
+  .sign:hover .stamp { transform: rotate(-7deg); opacity: .88; }
+  .photo:hover img { scale: 1.06; }
+  .sign:hover .rays { rotate: 15deg; }
+  .quiz:hover svg { rotate: -7deg; scale: 1.06; }
+  /* Taking the blunder back */
+  .sign:hover .moved { translate: 0 10cqw; }
+  .sign:hover :is(.from, .to, .bad) { opacity: 0; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .sign { animation: open .8s var(--ease) both; animation-delay: calc(var(--i) * 80ms); }
+  @keyframes open { from { clip-path: inset(0 100% 0 0 round 8px); } to { clip-path: inset(-8px); } }
+  .price path { stroke-dasharray: 1; animation: draw 1.5s .35s ease-out both; }
+  .price circle, .price .label { animation: show .3s 1.7s both; }
+  @keyframes draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+  @keyframes show { from { opacity: 0; } }
+}
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; } }
